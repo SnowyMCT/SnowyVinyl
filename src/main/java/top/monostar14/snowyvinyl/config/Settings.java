@@ -79,8 +79,8 @@ public final class Settings {
         // 唱片物品材质：配错或不是物品材质时退回默认的 MUSIC_DISC_PIGSTEP
         Material configured = Material.matchMaterial(cfg.getString("disc-item.material", "MUSIC_DISC_PIGSTEP"));
         discMaterial = (configured != null && configured.isItem()) ? configured : Material.MUSIC_DISC_PIGSTEP;
-        // 唱片机播放的可听距离（格）：写进 jukebox_song 的 sound_event.range
-        jukeboxRange = (float) Math.max(1.0, Math.min(256.0, cfg.getDouble("jukebox.range", 32.0)));
+        // 唱片机可听距离（格）：资源包声音音量按 range/64 缩放（原版广播半径上限就是 64 格）
+        jukeboxRange = (float) Math.max(1.0, Math.min(64.0, cfg.getDouble("jukebox.range", 32.0)));
     }
 
     /**

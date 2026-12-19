@@ -1,10 +1,10 @@
 # This is the file that configures the GUI page for the personal settings page (/vinyl settings).
 #
-# 占位符：<player> = 玩家名；<state> = 开关当前状态（取自下面 states 里的 on/off）。
-# 文本字段（title / name / states / lore）以 @ 开头时表示去 lang/<语言>.yml 查这条键，
-# 例如 "@gui.personal-settings.title"；lore 写 "@键" 表示整段取语言文件里的列表。
-# 不写 @ 就按这里的字面文本用。
-# 这样切换 config.yml 里的 language 时菜单文字也会跟着换。
+# Placeholders: <player> = player name; <state> = current toggle state (taken from on/off under states below).
+# Text fields (title / name / states / lore) starting with @ are looked up in lang/<language>.yml,
+# e.g. "@gui.personal-settings.title"; writing lore as "@key" loads a whole list from the language file.
+# Without @, the literal text in this file is used as-is.
+# This way the menu text follows the `language` setting in config.yml.
 
 title: "@gui.personal-settings.title"
 
@@ -13,15 +13,15 @@ layout:
   - "# S   I #"
   - "#########"
 
-# 开关的开/关文字，用来替换物品名/描述里的 <state> 占位符
+# On/off state text, used to replace the <state> placeholder in item names and lore
 states:
   stop-background-music:
     "on": "@gui.personal-settings.states.stop-background-music.on"
     "off": "@gui.personal-settings.states.stop-background-music.off"
 
-# 物品定义：键 = layout 里用到的单个字符
-# 可用字段：material、material-off、name、lore、glow、glow-off、actions
-# actions 支持：close / open:<菜单id> / play:<歌曲id> / songpage:<页码> / toggle:<开关key>
+# Item definitions: key = a single character used in the layout above
+# Available fields: material, material-off, name, lore, glow, glow-off, actions
+# Supported actions: close / open:<menu id> / play:<song id> / songpage:<page number> / toggle:<toggle key>
 items:
   "#":
     material: GRAY_STAINED_GLASS_PANE
@@ -29,10 +29,10 @@ items:
 
   S:
     material: JUKEBOX
-    # 关闭状态时换成的材质（不写则一直用 material）
+    # Material used when the toggle is off (omit to always use material)
     material-off: NOTE_BLOCK
     name: "@gui.personal-settings.items.stop-bgm.name"
-    # lore 写成 "@键" 表示整段去语言文件取（键对应一个文本列表）
+    # Writing lore as "@key" loads the whole list from the language file (the key must map to a list of strings)
     lore: "@gui.personal-settings.items.stop-bgm.lore"
     glow: true
     glow-off: false

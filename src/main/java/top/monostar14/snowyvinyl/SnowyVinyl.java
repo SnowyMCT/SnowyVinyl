@@ -50,9 +50,6 @@ public final class SnowyVinyl extends JavaPlugin {
     private JukeboxPackService jukebox;
     private GuiManager gui;
 
-    /**
-     * 服务器启动（或 /reload 之后）调用。此时插件已被加载，可以安全使用 Bukkit API。
-     */
     @Override
     public void onEnable() {
         // 1) 释放默认 config.yml（磁盘上已有则不覆盖）并读取配置
@@ -86,13 +83,8 @@ public final class SnowyVinyl extends JavaPlugin {
         registerListeners();
         registerCommands();
 
-        getLogger().info("SnowyVinyl 已启用。");
     }
 
-    /**
-     * 服务器关闭或插件被卸载时调用。这里必须把"自己启动的东西"停掉：
-     * 定时任务、HTTP 服务、播放中的声音，并把内存数据写回磁盘。
-     */
     @Override
     public void onDisable() {
         // 逆序收尾：先停依赖别人的服务，再保存数据
@@ -114,13 +106,11 @@ public final class SnowyVinyl extends JavaPlugin {
         getLogger().info("SnowyVinyl 已卸载。");
     }
 
-    /** 注册事件监听器（Bukkit 在插件停用时自动注销，不需要手动清理）。 */
     private void registerListeners() {
         getServer().getPluginManager().registerEvents(new PlayerListener(this), this);
         getServer().getPluginManager().registerEvents(new GuiListener(this), this);
     }
 
-    /** 创建命令分发器、注册所有子命令，并绑定到 plugin.yml 里声明的 /vinyl。 */
     private void registerCommands() {
         VinylCommand executor = new VinylCommand(this);
         executor.register(
@@ -143,7 +133,6 @@ public final class SnowyVinyl extends JavaPlugin {
         command.setTabCompleter(executor);
     }
 
-    // ---- 服务访问器：其它类通过 plugin.getXxx() 拿到对应服务 ----
 
     public Settings getSettings() {
         return settings;

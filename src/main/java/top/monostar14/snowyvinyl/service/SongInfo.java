@@ -23,6 +23,14 @@ public record SongInfo(
         return "snowyvinyl:music." + id;
     }
 
+    /**
+     * 唱片机专用声音事件 key，例如 snowyvinyl:jm.cat。
+     * 指向同一个音频文件，只是资源包里的 volume 按 jukebox.range 缩放，用来缩短可听半径。
+     */
+    public String jukeboxSoundKey() {
+        return "snowyvinyl:jm." + id;
+    }
+
     /** 时长格式化成 mm:ss，用于菜单描述。 */
     public String durationText() {
         if (durationSeconds <= 0) {

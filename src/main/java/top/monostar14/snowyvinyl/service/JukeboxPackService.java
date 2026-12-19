@@ -35,14 +35,17 @@ import top.monostar14.snowyvinyl.service.SongLibrary;
  * 每条 JSON：
  * <pre>
  * {
- *   "sound_event": {"sound_id": "snowyvinyl:music.&lt;id&gt;", "range": 32.0},  // range = config 里的 jukebox.range
+ *   "sound_event": {"sound_id": "snowyvinyl:jm.&lt;id&gt;", "range": 32.0},
  *   "description": {"text": "&lt;歌名&gt;"},
  *   "length_in_seconds": 184.0,
  *   "comparator_output": 15
  * }
  * </pre>
- * sound_event 的 sound_id 指向资源包里的自定义声音事件（ResourcePackService 生成），
- * 所以唱片机播放就是原曲（客户端需加载资源包，否则唱片机照常工作但没声音）。
+ * sound_event 的 sound_id 指向资源包里的 {@code snowyvinyl:jm.<id>} 事件（ResourcePackService 生成）：
+ * 它指向同一个 ogg 文件，但 sounds.json 里的 volume 按 jukebox.range/64 缩小。
+ * 原因：原版唱片机是用 LevelEvent(1010) 广播给 64 格内所有玩家的，客户端固定用音量 4 播放
+ * （可听半径约 64 格），jukebox_song 里的 range 字段对这条路不起作用；
+ * 所以只能用资源包音量缩放来缩短可听半径（上限仍是原版的 64 格）。
  *
  * <p>写入/更新后在主线程调用 {@link Bukkit#reloadData()} 让服务器重新加载数据包，
  * 新歌曲不用重启即可注册；之后用 {@link #songFor(SongInfo)} 查注册表确认是否生效。
@@ -181,7 +184,7 @@ public final class JukeboxPackService {
                 + "\"comparator_output\":15,"
                 + "\"description\":{\"text\":\"" + description + "\"},"
                 + "\"length_in_seconds\":" + length + ","
-                + "\"sound_event\":{\"sound_id\":\"" + song.soundKey() + "\",\"range\":" + plugin.getSettings().jukeboxRange() + "}"
+                + "\"sound_event\":{\"sound_id\":\"" + song.jukeboxSoundKey() + "\",\"range\":" + plugin.getSettings().jukeboxRange() + "}"
                 + "}";
     }
 

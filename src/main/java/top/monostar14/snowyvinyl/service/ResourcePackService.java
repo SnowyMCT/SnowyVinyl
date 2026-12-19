@@ -29,8 +29,10 @@ import top.monostar14.snowyvinyl.util.Messages;
  * 不能直接播放服务器上的 ogg 文件。所以流程是：
  * <ol>
  *   <li>把 musics/*.ogg 复制进资源包：{@code assets/snowyvinyl/sounds/music/<id>.ogg}；</li>
- *   <li>生成 {@code assets/snowyvinyl/sounds.json}，注册声音事件 {@code snowyvinyl:music.<id>}，
- *       并设置 {@code "stream": true}（长音频必须流式播放，否则会整段载入内存）；</li>
+ *   <li>生成 {@code assets/snowyvinyl/sounds.json}，为每首歌注册两个声音事件：
+ *       {@code snowyvinyl:music.<id>}（菜单点播）和 {@code snowyvinyl:jm.<id>}（唱片机播放，
+ *       音量按配置 {@code jukebox.range / 64} 缩小，用来缩短唱片机的可听半径）；
+ *       都设置 {@code "stream": true}（长音频必须流式播放，否则会整段载入内存）；</li>
  *   <li>算出 zip 的 SHA-1，玩家进服时调用 {@code player.setResourcePack(url, hash, ...)}；</li>
  *   <li>游戏里用 {@code player.playSound(player, "snowyvinyl:music.<id>", SoundCategory.RECORDS, 1, 1)} 播放。</li>
  * </ol>
@@ -115,7 +117,13 @@ public final class ResourcePackService {
                         + "  }\n"
                         + "}\n").getBytes(StandardCharsets.UTF_8));
 
-                // 2) 每首 ogg：复制文件 + 在 sounds.json 里注册事件
+                // 唱片机用的音量缩放：原版唱片机固定以音量 4.0 播放（可听半径约 64 格），
+                // 客户端按 "16 x 音量" 衰减；把 sounds.json 的音量设成 range/64 就能把可听半径缩到 range 格。
+                double jukeboxVolume = Math.max(1.0 / 64.0,
+                        Math.min(1.0, plugin.getSettings().jukeboxRange() / 64.0));
+                String jukeboxVolumeText = String.format(java.util.Locale.ROOT, "%.4f", jukeboxVolume);
+
+                // 2) 每首 ogg：复制文件 + 在 sounds.json 里注册两个事件
                 for (SongInfo song : library.songs()) {
                     if (song.type() != SongType.OGG) {
                         continue;
@@ -129,10 +137,19 @@ public final class ResourcePackService {
                     if (count > 0) {
                         soundsJson.append(",\n");
                     }
-                    // 事件 key = music.<id>；sounds 里的 name 是声音文件路径（相对 sounds/ 目录）
-                    soundsJson.append("  \"").append("music.").append(song.id()).append("\": {\n")
+                    // 事件 key = music.<id>（菜单点播，原音量）/ jm.<id>（唱片机，按 jukebox.range 缩放音量）
+                    // sounds 里的 name 是声音文件路径（相对 sounds/ 目录）
+                    soundsJson.append("  \"music.").append(song.id()).append("\": {\n")
                             .append("    \"sounds\": [{\"name\": \"").append(NAMESPACE).append(":music/")
                             .append(song.id()).append("\", \"stream\": true}]\n")
+                            .append("  },\n")
+                            .append("  \"jm.").append(song.id()).append("\": {\n")
+                            .append("    \"sounds\": [{\"name\": \"").append(NAMESPACE).append(":music/")
+                            .append(song.id()).append("\", \"stream\": true, \"volume\": ")
+                            .append(jukeboxVolumeText)
+                            .append(", \"attenuation_distance\": ")
+                            .append(String.format(java.util.Locale.ROOT, "%.1f", plugin.getSettings().jukeboxRange()))
+                            .append("}]\n")
                             .append("  }");
                     count++;
                 }

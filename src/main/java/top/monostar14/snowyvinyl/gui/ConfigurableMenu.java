@@ -57,22 +57,18 @@ public final class ConfigurableMenu implements InventoryHolder {
         return inventory;
     }
 
-    /** 打开菜单给玩家。 */
     public void open(Player player) {
         player.openInventory(inventory);
     }
 
-    /** 点击某个槽位时要执行的动作列表（副本，空列表表示这一格没有动作）。 */
     public List<String> actionsAt(int rawSlot) {
         return slotActions.getOrDefault(rawSlot, List.of());
     }
 
-    /** 定义对象（监听器需要读 states 之类的信息时使用）。 */
     public GuiDefinition definition() {
         return definition;
     }
 
-    /** 按配置重新渲染整个界面（切换开关后调用）。 */
     public void render() {
         inventory.clear();
         slotActions.clear();
