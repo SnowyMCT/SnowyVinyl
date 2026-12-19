@@ -1,0 +1,70 @@
+# ============================================================
+#  SnowyVinyl .gitignore
+#  只提交源码 / 配置模板 / 构建脚本；下面这些本地产物不要上传
+# ============================================================
+
+# ---------- 操作系统 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+
+# ---------- IDE（IntelliJ IDEA / VS Code / Eclipse） ----------
+.idea/
+.idea_modules/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+bin/
+out/
+
+# ---------- Gradle / Java 构建产物 ----------
+.gradle/
+build/
+target/
+*.class
+# Gradle Wrapper 的 jar 是应该提交的，别被 jar 规则误伤
+!gradle/wrapper/gradle-wrapper.jar
+
+# ---------- 本地跑服务器 / 测试用目录 ----------
+# 用 Gradle runServer 或自己在本机起测试服时产生的文件
+run/
+run-*/
+logs/
+*.log
+crash-reports/
+world/
+world_nether/
+world_the_end/
+plugins/
+server.properties
+eula.txt
+banned-ips.json
+banned-players.json
+ops.json
+usercache.json
+whitelist.json
+test-server/
+testserver/
+
+# ---------- 本地依赖 / 临时文件 ----------
+libs/
+jars/
+*.hprof
+hs_err_pid*
+replay_pid*
+*.tmp
+*.bak
+*.swp
+
+# ---------- 凭据 / 环境变量 ----------
+.env
+.env.*
+*.pem
+*.key
+*.secret

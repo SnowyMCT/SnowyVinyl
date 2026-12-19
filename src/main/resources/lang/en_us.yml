@@ -1,0 +1,129 @@
+# ============================================================
+#              SnowyVinyl language file: English (en_us)
+# ============================================================
+#  - MiniMessage (<red>, <gradient:...>) and & color codes (&a, &l, &#ff0000) are supported
+#  - Select the language with `language: en_us` in config.yml, then run /vinyl reload
+#  - GUI config fields starting with @ look up text here (e.g. "@gui.personal-settings.title")
+
+# Join welcome message (placeholder: <player>)
+welcome:
+  message: "<gray>Welcome <white><player></white> to SnowyVinyl! Try <click:run_command:'/vinyl menu'><aqua><u>/vinyl menu</u></aqua></click> to play a song.</gray>"
+
+# Action bar while playing (placeholders: <record> track name, <artist> artist)
+now-playing:
+  format: "<#8ec5fc> Now playing: </#8ec5fc><white><record></white> <dark_gray>|</dark_gray> <gray><artist></gray>"
+
+# Auto-generated song menu (/vinyl menu)
+song-menu:
+  title: "<gradient:#8ec5fc:#e0c3fc>Record Shelf</gradient>"
+  page-suffix: " <gray>(<page>/<pages>)</gray>"
+  empty:
+    name: "<red>No songs yet</red>"
+    lore:
+      - "<gray>Put .ogg files into</gray>"
+      - "<gray>plugins/SnowyVinyl/musics/</gray>"
+      - "<gray>then run </gray><yellow>/vinyl import</yellow>"
+  item:
+    name: "<yellow><name></yellow>"
+    lore:
+      - "<gray>Artist: </gray><white><author></white>"
+      - "<gray>Duration: </gray><white><duration></white>"
+      - "<gray>Source: </gray><aqua><source></aqua>"
+      - "<dark_gray>id: </dark_gray><id>"
+      - ""
+      - "<green>▶ Click to play</green>"
+  nav:
+    prev: "<yellow>Previous page</yellow>"
+    next: "<yellow>Next page</yellow>"
+    lore: "<gray>Click to turn the page</gray>"
+
+# Resource pack download prompt
+resource-pack:
+  prompt: "<yellow>Downloading the SnowyVinyl music resource pack…</yellow>"
+
+# "Music disc" item created by /vinyl disc <song id> (placeholders: <name>, <id>, <duration>)
+disc:
+  item:
+    name: "<yellow><name></yellow>"
+    lore:
+      - "<gray>Song id: </gray><aqua><id></aqua>"
+      - "<gray>Duration: </gray><white><duration></white>"
+      - ""
+      - "<green>Right-click a Jukebox ▶ to play</green>"
+
+# Text referenced with "@" keys from configurable menus (gui/*.yml)
+gui:
+  personal-settings:
+    title: "<gradient:#8ec5fc:#e0c3fc>Personal Settings</gradient>"
+    states:
+      stop-background-music:
+        "on": "<green>ON</green>"
+        "off": "<red>OFF</red>"
+    items:
+      stop-bgm:
+        name: "<yellow>Stop background music while playing records</yellow>"
+        lore:
+          - "<gray>Current state: </gray><state>"
+          - ""
+          - "<gray>When enabled, vanilla background music is stopped</gray>"
+          - "<gray>while a song is playing to avoid overlap.</gray>"
+          - ""
+          - "<green>▶ Click to toggle</green>"
+      info:
+        name: "<aqua>Personal Settings</aqua>"
+        lore:
+          - "<gray>These settings only apply to you</gray>"
+          - "<gray>and are saved automatically.</gray>"
+          - ""
+          - "<gray>Player: </gray><white><player></white>"
+
+# Command and notification messages (messages.prefix is prepended automatically)
+messages:
+  prefix: "<gradient:#8ec5fc:#e0c3fc>[SnowyVinyl]</gradient> "
+  no-permission: "<red>You do not have permission to do that.</red>"
+  player-only: "<red>This command can only be run by a player.</red>"
+  unknown-subcommand: "<red>Unknown subcommand: </red><yellow><input></yellow><gray>. Run /vinyl help for help.</gray>"
+  unknown-disc: "<red>Song not found: </red><yellow><input></yellow><gray>. Available: </gray><white><records></white>"
+  reloaded: "<green>Configuration reloaded.</green>"
+  play-started: "<green>Now playing: </green><yellow><record></yellow>"
+  play-stopped: "<gray>Playback stopped.</gray>"
+  nothing-playing: "<gray>You are not playing any record right now.</gray>"
+  help-header: "<gradient:#8ec5fc:#e0c3fc><bold>SnowyVinyl Command Help</bold></gradient>"
+  help-line: "<dark_gray> • </dark_gray><yellow><usage></yellow> <dark_gray>-</dark_gray> <gray><desc></gray>"
+  preference-background-music-on: "<green>Enabled: background music stops while playing records.</green>"
+  preference-background-music-off: "<gray>Disabled: background music keeps playing while playing records.</gray>"
+  usage: "<red>Usage: </red><yellow><usage></yellow>"
+  play-failed: "<red>Could not play this song: </red><yellow><id></yellow><gray> (file may be corrupted, check the console)</gray>"
+  empty-library: "(library is empty, run /vinyl import first)"
+  unknown-artist: "Unknown"
+  status:
+    header: "<gradient:#8ec5fc:#e0c3fc><bold>SnowyVinyl</bold></gradient> <dark_gray>v<version></dark_gray>"
+    songs: "<gray>Songs in library: </gray><white><count></white>"
+    current-none: "<gray>Now playing: </gray><dark_gray>none</dark_gray>"
+    current: "<gray>Now playing: </gray><yellow><record></yellow> <dark_gray>-</dark_gray> <gray><artist> (<source>)</gray>"
+  import:
+    done: "<green>Import finished: </green><white><total> song(s) (added <added>, updated <updated>)</white><skipped>"
+    skipped: "<red>, skipped <count> unusable file(s)</red>"
+    library: "<gray>Library: </gray><yellow><records></yellow>"
+    library-empty: "(empty)"
+    pack-updated: "<gray>Resource pack updated: </gray><aqua><url></aqua>"
+    pending: "<yellow>These songs need a server restart before their discs can be made: </yellow><white><ids></white>"
+    pending-hint: "<gray>(Vanilla limitation: the jukebox_song registry is not hot-reloaded, /reload won't help either. Listening from /vinyl menu works right away without a restart.)</gray>"
+  disc:
+    not-registered: "<red>The jukebox song for this track is not registered yet.</red>"
+    not-registered-hint: "<gray>If you just imported it, run </gray><yellow>/vinyl import</yellow><gray> and then </gray><yellow>restart the server once</yellow><gray> (the vanilla jukebox_song registry is not hot-reloaded). Menu playback does not need a restart.</gray>"
+    received: "<green>Disc received: </green><yellow><record></yellow>"
+    hint: "<gray>Right-click a </gray><white>Jukebox</white><gray> to insert and play it (original audio, clients must accept the resource pack).</gray>"
+  gui-missing: "<red>Menu config missing: </red><yellow>gui/<id>.yml</yellow>"
+
+# Description shown for each subcommand in /vinyl help (key = subcommand name)
+commands:
+  help: "Show command help"
+  play: "Play a song"
+  stop: "Stop playback"
+  menu: "Open the song menu"
+  settings: "Open personal settings"
+  status: "Show plugin and playback status"
+  reload: "Reload configuration files"
+  import: "Import songs from the musics folder"
+  disc: "Craft a music disc (plays in a Jukebox)"

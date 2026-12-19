@@ -1,0 +1,129 @@
+# ============================================================
+#              SnowyVinyl 语言文件：简体中文（zh_cn）
+# ============================================================
+#  - 支持 MiniMessage（<red>、<gradient:...>）与 & 颜色编码（&a、&l、&#ff0000）
+#  - config.yml 里用 language: zh_cn 选择语言；改完执行 /vinyl reload 生效
+#  - 以 @ 开头的 GUI 配置字段会来这里查文本（例如 "@gui.personal-settings.title"）
+
+# 玩家进服欢迎语（占位符：<player>）
+welcome:
+  message: "<gray>欢迎 <white><player></white> 使用 SnowyVinyl，试试 <click:run_command:'/vinyl menu'><aqua><u>/vinyl menu</u></aqua></click> 放一首歌听吧！</gray>"
+
+# 播放时动作栏（占位符：<record> 唱片名，<artist> 作者）
+now-playing:
+  format: "<#8ec5fc> 正在播放：</#8ec5fc><white><record></white> <dark_gray>|</dark_gray> <gray><artist></gray>"
+
+# 自动生成的歌曲菜单（/vinyl menu）
+song-menu:
+  title: "<gradient:#8ec5fc:#e0c3fc>唱片架</gradient>"
+  page-suffix: " <gray>(<page>/<pages>)</gray>"
+  empty:
+    name: "<red>还没有歌曲</red>"
+    lore:
+      - "<gray>把 .ogg 文件放进</gray>"
+      - "<gray>plugins/SnowyVinyl/musics/</gray>"
+      - "<gray>然后执行 </gray><yellow>/vinyl import</yellow>"
+  item:
+    name: "<yellow><name></yellow>"
+    lore:
+      - "<gray>作者：</gray><white><author></white>"
+      - "<gray>时长：</gray><white><duration></white>"
+      - "<gray>来源：</gray><aqua><source></aqua>"
+      - "<dark_gray>id：</dark_gray><id>"
+      - ""
+      - "<green>▶ 点击播放</green>"
+  nav:
+    prev: "<yellow>上一页</yellow>"
+    next: "<yellow>下一页</yellow>"
+    lore: "<gray>点击翻页</gray>"
+
+# 资源包下载提示
+resource-pack:
+  prompt: "<yellow>正在下载 SnowyVinyl 音乐资源包，请稍候…</yellow>"
+
+# “唱片”物品（/vinyl disc <歌曲id>）的名字与描述（占位符：<name>、<id>、<duration>）
+disc:
+  item:
+    name: "<yellow><name></yellow>"
+    lore:
+      - "<gray>歌曲 id：</gray><aqua><id></aqua>"
+      - "<gray>时长：</gray><white><duration></white>"
+      - ""
+      - "<green>右键唱片机 ▶ 放入播放</green>"
+
+# 可配置菜单（gui/*.yml）引用 "@" 键的文本
+gui:
+  personal-settings:
+    title: "<gradient:#8ec5fc:#e0c3fc>个人设置</gradient>"
+    states:
+      stop-background-music:
+        "on": "<green>开启</green>"
+        "off": "<red>关闭</red>"
+    items:
+      stop-bgm:
+        name: "<yellow>播放唱片时停止背景音乐</yellow>"
+        lore:
+          - "<gray>当前状态：</gray><state>"
+          - ""
+          - "<gray>开启后，播放唱片时会停掉原版背景音乐，</gray>"
+          - "<gray>避免声音混杂。</gray>"
+          - ""
+          - "<green>▶ 点击切换</green>"
+      info:
+        name: "<aqua>个人设置</aqua>"
+        lore:
+          - "<gray>这里的设置只对你生效，</gray>"
+          - "<gray>并且会自动保存。</gray>"
+          - ""
+          - "<gray>玩家：</gray><white><player></white>"
+
+# 命令与提示消息（会自动加上 messages.prefix）
+messages:
+  prefix: "<gradient:#8ec5fc:#e0c3fc>[SnowyVinyl]</gradient> "
+  no-permission: "<red>你没有权限执行这个操作。</red>"
+  player-only: "<red>这个命令只能由玩家执行。</red>"
+  unknown-subcommand: "<red>未知子命令：</red><yellow><input></yellow><gray>，输入 /vinyl help 查看帮助。</gray>"
+  unknown-disc: "<red>找不到唱片：</red><yellow><input></yellow><gray>，可选：</gray><white><records></white>"
+  reloaded: "<green>配置已重载。</green>"
+  play-started: "<green>开始播放：</green><yellow><record></yellow>"
+  play-stopped: "<gray>已停止播放。</gray>"
+  nothing-playing: "<gray>你现在没有在播放唱片。</gray>"
+  help-header: "<gradient:#8ec5fc:#e0c3fc><bold>SnowyVinyl 命令帮助</bold></gradient>"
+  help-line: "<dark_gray> • </dark_gray><yellow><usage></yellow> <dark_gray>-</dark_gray> <gray><desc></gray>"
+  preference-background-music-on: "<green>已开启：播放唱片时停止背景音乐。</green>"
+  preference-background-music-off: "<gray>已关闭：播放唱片时不再停止背景音乐。</gray>"
+  usage: "<red>用法：</red><yellow><usage></yellow>"
+  play-failed: "<red>无法播放这首歌：</red><yellow><id></yellow><gray>（文件可能已损坏，请看控制台日志）</gray>"
+  empty-library: "（曲库为空，先 /vinyl import）"
+  unknown-artist: "未知"
+  status:
+    header: "<gradient:#8ec5fc:#e0c3fc><bold>SnowyVinyl</bold></gradient> <dark_gray>v<version></dark_gray>"
+    songs: "<gray>曲库歌曲数：</gray><white><count></white>"
+    current-none: "<gray>当前播放：</gray><dark_gray>无</dark_gray>"
+    current: "<gray>当前播放：</gray><yellow><record></yellow> <dark_gray>-</dark_gray> <gray><artist>（<source>）</gray>"
+  import:
+    done: "<green>导入完成：</green><white>共 <total> 首（新增 <added>，更新 <updated>）</white><skipped>"
+    skipped: "<red>，跳过 <count> 个不可用文件</red>"
+    library: "<gray>曲库：</gray><yellow><records></yellow>"
+    library-empty: "（空）"
+    pack-updated: "<gray>资源包已更新，地址：</gray><aqua><url></aqua>"
+    pending: "<yellow>以下歌曲的唱片需要重启服务器一次才能做：</yellow><white><ids></white>"
+    pending-hint: "<gray>（原版限制：jukebox_song 注册表不会热重载，/reload 也无效。菜单听歌 /vinyl menu 不需要重启，现在就能听。）</gray>"
+  disc:
+    not-registered: "<red>这首歌的唱片机条目还没注册成功。</red>"
+    not-registered-hint: "<gray>如果是刚导入的歌曲，请先 </gray><yellow>/vinyl import</yellow><gray> 然后</gray><yellow>重启服务器一次</yellow><gray>（原版 jukebox_song 注册表不会热重载）；菜单听歌不需要重启。</gray>"
+    received: "<green>已获得唱片：</green><yellow><record></yellow>"
+    hint: "<gray>右键</gray><white>唱片机</white><gray>放入即可播放（播放的是原曲，客户端需接受资源包）。</gray>"
+  gui-missing: "<red>菜单配置缺失：</red><yellow>gui/<id>.yml</yellow>"
+
+# /vinyl help 里每个子命令的说明（键名为子命令名）
+commands:
+  help: "显示命令帮助"
+  play: "播放一首歌"
+  stop: "停止播放"
+  menu: "打开歌曲菜单"
+  settings: "打开个人设置页面"
+  status: "查看插件与播放状态"
+  reload: "重载配置文件"
+  import: "导入 musics 文件夹里的歌曲"
+  disc: "把一首歌做成唱片（放进唱片机播放）"

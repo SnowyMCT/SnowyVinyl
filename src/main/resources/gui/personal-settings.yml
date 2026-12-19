@@ -1,0 +1,45 @@
+# This is the file that configures the GUI page for the personal settings page (/vinyl settings).
+#
+# 占位符：<player> = 玩家名；<state> = 开关当前状态（取自下面 states 里的 on/off）。
+# 文本字段（title / name / states / lore）以 @ 开头时表示去 lang/<语言>.yml 查这条键，
+# 例如 "@gui.personal-settings.title"；lore 写 "@键" 表示整段取语言文件里的列表。
+# 不写 @ 就按这里的字面文本用。
+# 这样切换 config.yml 里的 language 时菜单文字也会跟着换。
+
+title: "@gui.personal-settings.title"
+
+layout:
+  - "#########"
+  - "# S   I #"
+  - "#########"
+
+# 开关的开/关文字，用来替换物品名/描述里的 <state> 占位符
+states:
+  stop-background-music:
+    "on": "@gui.personal-settings.states.stop-background-music.on"
+    "off": "@gui.personal-settings.states.stop-background-music.off"
+
+# 物品定义：键 = layout 里用到的单个字符
+# 可用字段：material、material-off、name、lore、glow、glow-off、actions
+# actions 支持：close / open:<菜单id> / play:<歌曲id> / songpage:<页码> / toggle:<开关key>
+items:
+  "#":
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+
+  S:
+    material: JUKEBOX
+    # 关闭状态时换成的材质（不写则一直用 material）
+    material-off: NOTE_BLOCK
+    name: "@gui.personal-settings.items.stop-bgm.name"
+    # lore 写成 "@键" 表示整段去语言文件取（键对应一个文本列表）
+    lore: "@gui.personal-settings.items.stop-bgm.lore"
+    glow: true
+    glow-off: false
+    actions:
+      - "toggle:stop-background-music"
+
+  I:
+    material: BOOK
+    name: "@gui.personal-settings.items.info.name"
+    lore: "@gui.personal-settings.items.info.lore"

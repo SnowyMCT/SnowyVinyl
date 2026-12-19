@@ -1,0 +1,63 @@
+# ============================================================
+#                         SnowyVinyl
+#                     Configuration File
+#=============================================================
+#  MiniMessage formatting is supported in this file.
+#  Visit the link to learn how to use it: https://docs.advntr.dev/minimessage/format.html
+#
+#  所有玩家可见文本（消息、动作栏、菜单标题/物品名/lore、欢迎语、资源包提示等）
+#  都放在插件数据目录的 lang/ 文件夹里：lang/zh_cn.yml、lang/en_us.yml。
+#  想改文案改 lang 文件；想换语言改下面的 language 后执行 /vinyl reload。
+
+# ============================================================
+
+# 语言：zh_cn 或 en_us
+language: zh_cn
+
+# Debug Mode
+# If true, more detailed logs will be output to the console.
+debug: false
+
+# 玩家进服提示（监听器示例，见 listener/PlayerListener）
+welcome:
+  enabled: true
+  # 欢迎文本在 lang/<语言>.yml 的 welcome.message
+  # 播放进服提示音
+  sound: true
+
+# 播放时的提示
+now-playing:
+  enabled: true
+  # 每隔多少 tick 刷新一次动作栏文字（20 tick = 1 秒）
+  interval-ticks: 20
+  # 动作栏文本格式在 lang/<语言>.yml 的 now-playing.format（占位符 <record> <artist>）
+
+# 个人偏好默认值（玩家可以在 /vinyl settings 里自己改，结果存在 players.yml）
+preferences:
+  # 播放唱片时是否停掉原版背景音乐（建议为 true，以免造成声音混杂。此处为玩家默认设置）
+  stop-background-music-default: true
+  # 唱片结束/手动停止后，是否立即播放一首原版背景音乐
+  resume-background-music-after-record: true
+
+# 资源包：.ogg 歌曲会打包进插件生成的资源包，通过插件内置 HTTP 服务下发给玩家
+resource-pack:
+  enabled: true
+  # 内置 HTTP 服务监听端口
+  port: 8766
+  # 玩家下载资源包用的地址前缀（本机测试用 127.0.0.1，联机改成服务器 IP/域名）
+  public-url: "http://127.0.0.1:8766"
+  # 玩家拒绝时是否将其踢出服务器
+  force: false
+  # 玩家进服时自动下发资源包
+  send-on-join: true
+  # 下载提示文本在 lang/<语言>.yml 的 resource-pack.prompt
+
+# 唱片物品（/vinyl disc <歌曲id> 指令执行后获取物品的样式，默认为唱片）
+disc-item:
+  material: MUSIC_DISC_PIGSTEP
+
+# 唱片机播放设置
+jukebox:
+  # 可听距离（格），范围 1~256，默认 32
+  # 注意：改完此项需要重启服务器一次（jukebox_song 注册表只在启动时加载）
+  range: 32

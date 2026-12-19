@@ -1,0 +1,23 @@
+name: SnowyVinyl
+prefix: SnowyVinyl
+version: '${version}'
+
+main: top.monostar14.snowyvinyl.SnowyVinyl
+api-version: '1.21'
+load: POSTWORLD
+
+authors: [ SnowyMC, Monostar14]
+
+commands:
+  vinyl:
+    description: SnowyVinyl 示例命令
+    usage: /vinyl help
+    aliases: [ sv ]
+
+permissions:
+  snowyvinyl.use:
+    description: 允许使用唱片播放相关命令
+    default: true
+  snowyvinyl.admin:
+    description: 允许重载配置等管理操作
+    default: op
