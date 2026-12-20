@@ -1,5 +1,6 @@
 package top.monostar14.snowyvinyl;
 
+import org.bstats.bukkit.Metrics;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 import top.monostar14.snowyvinyl.command.VinylCommand;
@@ -23,22 +24,6 @@ import top.monostar14.snowyvinyl.service.PreferenceService;
 import top.monostar14.snowyvinyl.service.PlaybackService;
 import top.monostar14.snowyvinyl.service.SongLibrary;
 
-/**
- * SnowyVinyl 插件主类。
- *
- * <p>主类只负责两件事：<b>初始化各个服务</b>（按依赖顺序）和<b>在停用时按逆序收尾</b>。
- * 具体功能都在各自的服务类里：
- * <ul>
- *   <li>{@link Settings} —— 读取 config.yml；</li>
- *   <li>{@link LanguageService} —— 可见文本（lang/&lt;语言&gt;.yml）；</li>
- *   <li>{@link PreferenceService} —— 每个玩家的个人偏好（players.yml）；</li>
- *   <li>{@link SongLibrary} —— musics 文件夹的歌曲库（songs.yml）；</li>
- *   <li>{@link PlaybackService} —— 菜单点播的播放状态、切歌、动作栏与背景音乐；</li>
- *   <li>{@link ResourcePackService} —— 生成资源包并用内置 HTTP 服务下发；</li>
- *   <li>{@link JukeboxPackService} —— 生成 jukebox_song 数据包（唱片 + 唱片机）；</li>
- *   <li>{@link GuiManager} —— gui/*.yml 驱动的菜单。</li>
- * </ul>
- */
 public final class SnowyVinyl extends JavaPlugin {
 
     private Settings settings;
@@ -52,12 +37,15 @@ public final class SnowyVinyl extends JavaPlugin {
 
     @Override
     public void onEnable() {
-        // 1) 释放默认 config.yml（磁盘上已有则不覆盖）并读取配置
+        int pluginId = 36144;
+        Metrics metrics = new Metrics(this, pluginId);
+
+        // 释放默认 config.yml（磁盘上已有则不覆盖）并读取配置
         saveDefaultConfig();
         settings = new Settings(this);
         settings.reload();
 
-        // 2) 按依赖顺序初始化各服务：被依赖的放前面
+        // 按依赖顺序初始化各服务：被依赖的放前面
         language = new LanguageService(this);
         language.reload();
 
